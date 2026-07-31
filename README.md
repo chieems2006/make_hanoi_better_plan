@@ -1,18 +1,13 @@
-Nhóm mình dự định xây dựng một website hỗ trợ người dân phản ánh các vấn đề về cơ sở vật chất và trật tự đô thị tại Hà Nội. Mục tiêu của dự án là tạo ra một quy trình minh bạch từ lúc người dân phát hiện vấn đề, cơ quan quản lý tiếp nhận, nhân viên xử lý cho đến khi kết quả được người dân xác nhận.
-Các vấn đề được tiếp nhận trong phiên bản đầu gồm: ổ gà, vỉa hè hư hỏng, đèn đường không hoạt động, cống thoát nước hoặc nắp cống bị hỏng, biển báo và đèn tín hiệu bị lỗi, cây xanh có nguy cơ gãy đổ, rác thải tồn đọng, lấn chiếm vỉa hè, đỗ xe sai quy định và các công trình hoặc vật cản gây mất trật tự đô thị. Dự án tập trung vào cơ sở vật chất và trật tự đô thị, không triển khai chức năng cứu hộ, cứu nạn trong MVP.
-Hệ thống có ba nhóm người dùng chính:
-Người dân: tạo tài khoản, gửi phản ánh, đính kèm ảnh, chọn loại vấn đề, mô tả tình trạng và đánh dấu vị trí chính xác trên Google Maps. Sau khi gửi, người dân có thể theo dõi toàn bộ quá trình xử lý và nhận thông báo khi trạng thái thay đổi.
-Quản trị viên: tiếp nhận phản ánh, kiểm tra nội dung và hình ảnh, xác định phản ánh có hợp lệ hay bị trùng, phân loại mức độ ưu tiên, chuyển phản ánh đến đúng đơn vị hoặc nhân viên phụ trách và theo dõi tiến độ xử lý.
-Nhân viên xử lý: nhận nhiệm vụ được giao, xem vị trí trên bản đồ, cập nhật trạng thái công việc, ghi chú quá trình xử lý và đăng ảnh kết quả sau khi hoàn thành.
-Quy trình chính của hệ thống diễn ra như sau:
-Người dân phát hiện một vấn đề ngoài thực tế, ví dụ một ổ gà lớn trên đường. Người dân mở website, chụp hoặc tải ảnh lên, chọn nhóm “Ổ gà”, nhập mô tả và cho phép hệ thống lấy vị trí hiện tại. Nếu vị trí GPS chưa chính xác, người dân có thể tìm địa chỉ hoặc kéo ghim trên Google Maps đến đúng nơi xảy ra vấn đề.
-Sau khi gửi, hệ thống tạo một mã phản ánh riêng và lưu thông tin gồm người gửi, nội dung, hình ảnh, thời gian, địa chỉ, tọa độ và khu vực. Phản ánh mới được chuyển đến quản trị viên để kiểm tra. Nếu hợp lệ, quản trị viên tiếp nhận, xác định mức độ ưu tiên và phân công cho nhân viên xử lý phù hợp. Nếu nội dung không hợp lệ hoặc đã có người khác phản ánh cùng vấn đề, quản trị viên có thể từ chối hoặc đánh dấu là phản ánh trùng, nhưng phải ghi rõ lý do.
-Nhân viên được phân công sẽ nhìn thấy nhiệm vụ trong danh sách công việc của mình. Nhân viên có thể mở Google Maps để xem chính xác vị trí, cập nhật trạng thái “Đang xử lý”, ghi chú công việc đã thực hiện và tải lên ảnh sau xử lý. Khi hoàn thành, phản ánh được chuyển sang trạng thái “Chờ người dân xác nhận”.
-Người dân nhận được thông báo và xem ảnh kết quả. Nếu vấn đề đã được giải quyết, người dân xác nhận hoàn thành và phản ánh được đóng lại. Nếu kết quả chưa đạt yêu cầu, người dân có thể gửi lý do và yêu cầu xử lý lại. Khi đó, nhiệm vụ được chuyển lại cho nhân viên thay vì bị coi là đã hoàn thành.
-Toàn bộ lịch sử phải được lưu lại, bao gồm ai đã thực hiện hành động, hành động gì, vào thời điểm nào, trạng thái trước và sau khi thay đổi, cùng ghi chú liên quan. Nhờ vậy, một phản ánh không chỉ có trạng thái cuối cùng mà còn có một quá trình xử lý rõ ràng, hạn chế tình trạng phản ánh bị bỏ quên hoặc tự ý đánh dấu hoàn thành.
-Ngoài quy trình xử lý từng phản ánh, quản trị viên còn có bản đồ điều phối để xem các vấn đề đang xuất hiện trong thành phố. Các điểm trên bản đồ có thể được phân biệt theo loại vấn đề, trạng thái và mức độ ưu tiên. Dashboard sẽ thống kê số phản ánh mới, đang xử lý, chờ xác nhận, đã hoàn thành, bị từ chối hoặc phải làm lại; đồng thời cho biết khu vực nào có nhiều vấn đề và thời gian xử lý trung bình.
-Trong MVP, nhóm mình dự kiến triển khai thí điểm tại 5 khu vực trọng điểm: Hoàn Kiếm, Ba Đình, Cầu Giấy, Thanh Xuân và Hà Đông. Hệ thống chỉ tập trung vào các phường thuộc phạm vi được chọn, chưa mở rộng ra toàn bộ thành phố hoặc khu vực cấp xã. Phạm vi này giúp nhóm có thể làm một quy trình hoàn chỉnh, có dữ liệu thực tế và đủ khả năng hoàn thành trong thời gian ba tuần.
-Về công nghệ, frontend sử dụng ReactJS, TypeScript và Google Maps để xây dựng giao diện, biểu mẫu và bản đồ. Backend sử dụng NodeJS, Express và TypeScript để xử lý đăng nhập, phân quyền, kiểm tra dữ liệu và quản lý vòng đời phản ánh. MongoDB được dùng để lưu người dùng, phản ánh, tọa độ, lịch sử xử lý và thông báo. Hình ảnh trước và sau xử lý sẽ được lưu trên Cloudinary hoặc dịch vụ lưu trữ tương tự.
-Sản phẩm cuối cùng không phải một website chỉ dùng để “gửi góp ý”, mà là một hệ thống quản lý toàn bộ vòng đời của một vấn đề đô thị:
-Phát hiện vấn đề → Gửi ảnh và vị trí → Kiểm tra → Phân công → Xử lý → Cung cấp bằng chứng → Người dân xác nhận → Đóng phản ánh.
-Điểm quan trọng nhất của dự án là tính minh bạch. Người dân biết phản ánh của mình đang ở đâu và ai đang xử lý; nhân viên biết rõ nhiệm vụ và vị trí cần đến; quản trị viên có thể theo dõi tiến độ, đánh giá hiệu quả và phát hiện những khu vực có nhiều vấn đề để đưa ra quyết định quản lý phù hợp.
+# 🌿 Make HN Better 🗺️
+
+**Make HN Better** là hệ thống phản ánh và xử lý các vấn đề về **hạ tầng, vệ sinh và trật tự đô thị tại Hà Nội** 🏙️. Người dân có thể xem phản ánh trực tiếp trên bản đồ, gửi vấn đề kèm vị trí và hình ảnh 📍📸, theo dõi tiến độ xử lý ⏳ và bày tỏ **“Tôi cũng gặp vấn đề này”** 👍.
+
+✨ Dự án sử dụng giao diện **Hanoi Garden Story Map** với bản đồ toàn màn hình, bubble marker trực quan và Story Sheet hiển thị chi tiết phản ánh. Hệ thống hỗ trợ các vai trò **Người dân 👤, Nhân viên xử lý 🛠️ và Quản trị viên 🧑‍💼**. 
+
+## 🚀 Công nghệ sử dụng
+
+* ⚛️ **Frontend:** ReactJS + TypeScript
+* 🟢 **Backend:** Node.js + Express
+* 🍃 **Database:** MongoDB
+* 🗺️ **Bản đồ:** Leaflet
+* 📱 **Giao diện:** Responsive trên desktop và mobile
