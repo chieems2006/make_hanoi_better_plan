@@ -24,6 +24,7 @@ export interface LocationMeta {
   source: LocationSource;
   accuracyMeters?: number;
   formattedAddress?: string;
+  wardName?: string;
   capturedAt: string;
 }
 

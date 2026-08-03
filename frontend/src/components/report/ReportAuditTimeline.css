@@ -1,0 +1,134 @@
+.audit-timeline {
+  margin-top: 1rem;
+  padding: 1.25rem;
+  background: var(--surface-card, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 12px;
+}
+
+.audit-timeline__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.audit-timeline__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+.audit-timeline__item {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 12px;
+  position: relative;
+  padding-bottom: 1.25rem;
+}
+
+.audit-timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.audit-timeline__marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.audit-timeline__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px #cbd5e1;
+  z-index: 2;
+}
+
+.audit-timeline__item.is-latest .audit-timeline__dot {
+  background: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.25);
+}
+
+.audit-timeline__line {
+  flex: 1;
+  width: 2px;
+  background: #e2e8f0;
+  margin-top: 4px;
+}
+
+.audit-timeline__content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.audit-timeline__header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.audit-timeline__label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #1e293b;
+}
+
+.role-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+.role-badge--citizen {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.role-badge--admin {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.role-badge--staff {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.role-badge--system {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.audit-timeline__time {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-left: auto;
+}
+
+.audit-timeline__detail {
+  font-size: 0.85rem;
+  color: #475569;
+  margin: 2px 0 0 0;
+  line-height: 1.4;
+  background: #f8fafc;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border-left: 3px solid #cbd5e1;
+}
+
+.timeline-empty {
+  padding: 1rem;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.875rem;
+}

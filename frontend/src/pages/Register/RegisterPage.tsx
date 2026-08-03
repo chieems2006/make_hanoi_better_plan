@@ -74,7 +74,7 @@ export function RegisterPage() {
       await register({
         fullName: form.fullName.trim(),
         email: form.email.trim().toLowerCase(),
-        phone: form.phone.trim() || undefined,
+        phone: form.phone?.trim() || undefined,
         password: form.password,
         consentAccepted: form.consentAccepted,
       });

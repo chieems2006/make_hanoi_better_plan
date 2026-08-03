@@ -27,7 +27,8 @@ export type ReportAllowedAction =
   | 'update_progress'
   | 'submit_resolution'
   | 'triage'
-  | 'assign';
+  | 'assign'
+  | 'toggle_interest';
 
 export interface CategorySummary {
   id: string;

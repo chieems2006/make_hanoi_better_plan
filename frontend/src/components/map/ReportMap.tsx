@@ -224,7 +224,7 @@ export function ReportMap({
             eventHandlers={{
               click: (event: LeafletEvent) => {
                 const marker = event.target as LeafletMarker;
-                onOpenReport(report.id, marker.getElement());
+                onOpenReport(report.id, marker.getElement() ?? null);
               },
             }}
           >

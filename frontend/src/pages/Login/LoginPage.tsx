@@ -44,8 +44,14 @@ export function LoginPage() {
     try {
       await login({ email: email.trim().toLowerCase(), password });
     } catch {
-      // Lỗi được ánh xạ từ useAuth/loginError để không lộ chi tiết xác thực.
+      // Handled via loginError state
     }
+  };
+
+  const fillAccount = (targetEmail: string) => {
+    setEmail(targetEmail);
+    setPassword('Password123!');
+    setErrors({});
   };
 
   return (
@@ -53,27 +59,53 @@ export function LoginPage() {
       <section className="auth-brand-panel" aria-label="Giới thiệu Make HN Better">
         <Link className="auth-brand" to={ROUTES.HOME} aria-label="Về bản đồ Make HN Better">
           <span className="auth-brand__mark" aria-hidden="true">HN</span>
-          <span><strong>Make HN Better</strong><small>Hanoi Garden Story Map</small></span>
+          <span><strong>Make HN Better</strong><small>Hệ thống Phản ánh Trật tự & Đô thị Hà Nội</small></span>
         </Link>
         <div className="auth-brand-panel__content">
-          <p className="eyebrow">Bản đồ phản ánh đô thị</p>
-          <h1>Theo dõi một vấn đề từ lúc ghi nhận đến khi được xác nhận hoàn thành.</h1>
-          <p>Bản đồ sáng, Bubble dữ liệu và Story Sheet giúp bạn xem tiến độ mà không rời khỏi khu vực đang quan tâm.</p>
-        </div>
-        <div className="auth-mini-map" aria-hidden="true">
-          <i /><i /><i /><i /><i />
+          <p className="eyebrow">Minh bạch - Nhanh chóng - Trách nhiệm</p>
+          <h1>Theo dõi toàn bộ vòng đời của một vấn đề đô thị tại Hà Nội.</h1>
+          <p>Từ lúc người dân gửi ảnh hiện trạng, quản trị viên tiếp nhận & phân công, nhân viên xử lý đến khi người dân nghiệm thu kết quả.</p>
         </div>
       </section>
 
       <section className="auth-form-panel" aria-labelledby="login-title">
         <div className="auth-form-card">
-          <p className="eyebrow">Chào mừng trở lại</p>
-          <h2 id="login-title">Đăng nhập</h2>
-          <p className="muted">Dùng tài khoản người dân, nhân viên hoặc quản trị viên.</p>
+          <p className="eyebrow">Cổng đăng nhập hệ thống</p>
+          <h2 id="login-title">Đăng nhập tài khoản</h2>
+
+          <div className="quick-login-hints" style={{ marginBottom: '1.25rem', padding: '0.85rem', background: '#f1f5f9', borderRadius: '8px', fontSize: '0.85rem' }}>
+            <strong style={{ display: 'block', marginBottom: '0.5rem', color: '#1e293b' }}>Chọn tài khoản để đăng nhập:</strong>
+            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="btn-badge"
+                style={{ padding: '4px 8px', borderRadius: '4px', border: '1px solid #0284c7', background: '#e0f2fe', color: '#0369a1', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer' }}
+                onClick={() => fillAccount('citizen@hanoi.gov.vn')}
+              >
+                👤 Người dân
+              </button>
+              <button
+                type="button"
+                className="btn-badge"
+                style={{ padding: '4px 8px', borderRadius: '4px', border: '1px solid #d97706', background: '#fef3c7', color: '#b45309', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer' }}
+                onClick={() => fillAccount('admin@hanoi.gov.vn')}
+              >
+                🛡️ Quản trị viên
+              </button>
+              <button
+                type="button"
+                className="btn-badge"
+                style={{ padding: '4px 8px', borderRadius: '4px', border: '1px solid #16a34a', background: '#dcfce7', color: '#15803d', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer' }}
+                onClick={() => fillAccount('staff.badinh@hanoi.gov.vn')}
+              >
+                🛠️ Nhân viên xử lý
+              </button>
+            </div>
+          </div>
 
           {registered ? (
             <div className="page-alert page-alert--success" role="status">
-              Tài khoản đã được tạo. Bạn có thể đăng nhập ngay.
+              Tài khoản đã được tạo thành công. Bạn có thể đăng nhập ngay.
             </div>
           ) : null}
           {serverMessage ? (
@@ -86,7 +118,7 @@ export function LoginPage() {
 
           <form className="page-form" onSubmit={handleSubmit} noValidate>
             <label className="field">
-              <span>Email</span>
+              <span>Email tài khoản *</span>
               <input
                 autoComplete="email"
                 inputMode="email"
@@ -94,13 +126,13 @@ export function LoginPage() {
                 onChange={(event) => setEmail(event.target.value)}
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'login-email-error' : undefined}
-                placeholder="ban@example.com"
+                placeholder="citizen@hanoi.gov.vn"
               />
               {errors.email ? <small id="login-email-error" className="field-error">{errors.email}</small> : null}
             </label>
 
             <label className="field">
-              <span>Mật khẩu</span>
+              <span>Mật khẩu *</span>
               <span className="password-field">
                 <input
                   type={showPassword ? 'text' : 'password'}
@@ -118,17 +150,12 @@ export function LoginPage() {
               {errors.password ? <small id="login-password-error" className="field-error">{errors.password}</small> : null}
             </label>
 
-            <div className="form-row form-row--between">
-              <label className="check-field"><input type="checkbox" /> <span>Ghi nhớ email trên thiết bị này</span></label>
-              <a href="#forgot-password">Quên mật khẩu?</a>
-            </div>
-
             <Button type="submit" size="large" isLoading={isLoggingIn} className="button-block">
-              Đăng nhập
+              Đăng nhập ngay
             </Button>
           </form>
 
-          <p className="auth-switch">Chưa có tài khoản? <Link to={ROUTES.REGISTER}>Đăng ký người dân</Link></p>
+          <p className="auth-switch" style={{ marginTop: '1rem' }}>Chưa có tài khoản? <Link to={ROUTES.REGISTER}>Đăng ký người dân</Link></p>
           <Link className="back-link" to={ROUTES.HOME}>← Quay lại bản đồ công khai</Link>
         </div>
       </section>

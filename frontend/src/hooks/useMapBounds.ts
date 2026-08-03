@@ -20,7 +20,7 @@ function isFiniteBounds(bounds: MapBounds) {
 
 export function useMapBounds(initialBounds: MapBounds, initialZoom = HANOI_DEFAULT_VIEW.zoom) {
   const [bounds, setBoundsState] = useState(initialBounds);
-  const [zoom, setZoom] = useState(initialZoom);
+  const [zoom, setZoom] = useState<number>(initialZoom);
   const [center, setCenter] = useState<MapCenter>(HANOI_DEFAULT_VIEW.center);
 
   const setBounds = useCallback((nextBounds: MapBounds) => {

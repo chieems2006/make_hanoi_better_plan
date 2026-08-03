@@ -3,8 +3,8 @@ import type { ReportPriority, ReportStatus } from './report.types';
 export interface AdminReportsQuery {
   page?: number;
   limit?: number;
-  status?: ReportStatus;
-  priority?: ReportPriority;
+  status?: ReportStatus | 'all';
+  priority?: ReportPriority | 'all';
   categoryId?: string;
   wardId?: string;
   query?: string;
@@ -23,7 +23,8 @@ export interface TriagePayload {
 }
 
 export interface AssignmentPayload {
-  assignedDepartmentId: string;
+  assignedDepartmentId?: string;
+  assignedToStaffId?: string;
   assignedTo?: string;
   dueAt?: string;
   note?: string;
