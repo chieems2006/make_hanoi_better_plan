@@ -1,0 +1,180 @@
+/* StateComponents.css - Common State Components Styles (Hanoi Garden Story Map SRS 3.0) */
+
+/* LoadingSpinner Styles */
+.hn-loading-container {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  color: var(--text, #20262B);
+}
+
+.hn-loading-container.inline {
+  flex-direction: row;
+  gap: 8px;
+}
+
+.hn-spinner-ring {
+  display: inline-block;
+  border-style: solid;
+  border-radius: 50%;
+  box-sizing: border-box;
+  animation: hnSpinnerRotate 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+.hn-spinner-ring.size-sm {
+  width: 20px;
+  height: 20px;
+  border-width: 2.5px;
+}
+
+.hn-spinner-ring.size-md {
+  width: 36px;
+  height: 36px;
+  border-width: 3.5px;
+}
+
+.hn-spinner-ring.size-lg {
+  width: 48px;
+  height: 48px;
+  border-width: 4px;
+}
+
+.hn-spinner-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #4B5563;
+}
+
+/* Reduced Motion for LoadingSpinner (NFR-MAP-07) */
+@media (prefers-reduced-motion: reduce) {
+  .hn-spinner-ring {
+    animation: hnSpinnerPulse 2s ease-in-out infinite !important;
+    border-right-color: inherit !important;
+  }
+}
+
+@keyframes hnSpinnerRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hnSpinnerPulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+
+/* EmptyState & ErrorState Common Card Layouts */
+.hn-state-card {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  padding: 32px 24px;
+  max-width: 440px;
+  width: 100%;
+  margin: 16px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+.hn-state-icon-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.hn-empty-icon-box {
+  background-color: var(--color-surface-soft, #E7E0C4);
+  color: var(--color-action, #407F3E);
+}
+
+.hn-error-icon-box {
+  background-color: rgba(230, 138, 140, 0.25);
+  color: #B91C1C;
+}
+
+.hn-state-title {
+  margin: 0 0 8px 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text, #20262B);
+  line-height: 1.35;
+}
+
+.hn-state-description {
+  margin: 0 0 20px 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #4B5563;
+  word-break: break-word;
+}
+
+/* Touch Target Minimum 44px x 44px (NFR-MAP-05) */
+.hn-state-action-btn {
+  min-height: var(--control-min-size, 44px);
+  min-width: 44px;
+  padding: 10px 24px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background-color: var(--color-action, #407F3E);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hn-state-action-btn:hover:not(:disabled) {
+  background-color: #346833;
+}
+
+.hn-state-action-btn:focus-visible {
+  outline: 2px solid var(--color-action, #407F3E);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(64, 127, 62, 0.25);
+}
+
+.hn-state-action-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Request ID Footer Badge (NFR-OBS-002) */
+.hn-error-request-id {
+  margin-top: 20px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background-color: #F3F4F6;
+  border: 1px solid #E5E7EB;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  color: #6B7280;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  user-select: all;
+}
+
+.hn-error-request-id-label {
+  font-weight: 600;
+  color: #4B5563;
+}
