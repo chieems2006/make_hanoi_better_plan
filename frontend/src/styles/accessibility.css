@@ -1,0 +1,20 @@
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .report-bubble, .report-cluster, .cluster, .filter-chip {
+    border: 2px solid CanvasText;
+    forced-color-adjust: auto;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root { --color-border: #778078; }
+  .field input, .field select, .field textarea { border-width: 2px; }
+}
