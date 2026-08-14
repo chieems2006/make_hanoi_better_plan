@@ -12,6 +12,7 @@ import apiRouter from './backend/routes/index';
 import { errorHandler } from './backend/middlewares/error.middleware';
 
 const PORT = Number(process.env.PORT) || 3000;
+const HOST = process.env.HOST || '127.0.0.1';
 const isProd = process.env.NODE_ENV === 'production';
 
 async function startServer() {
@@ -64,11 +65,12 @@ async function startServer() {
   app.use(errorHandler);
 
   // 6. Listen
-  app.listen(PORT, '0.0.0.0', () => {
+  app.listen(PORT, HOST, () => {
+    const displayHost = HOST === '0.0.0.0' ? 'localhost' : HOST;
     console.log(`===================================================`);
-    console.log(`🚀 App running on http://0.0.0.0:${PORT}`);
+    console.log(`🚀 App running on http://${displayHost}:${PORT}`);
     console.log(`📦 Backend Layered Architecture (Model -> Service -> Controller -> Route)`);
-    console.log(`⚡ Express API endpoint: http://0.0.0.0:${PORT}/api`);
+    console.log(`⚡ Express API endpoint: http://${displayHost}:${PORT}/api`);
     console.log(`===================================================`);
   });
 }
