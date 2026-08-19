@@ -12,8 +12,8 @@ import { seedInitialData } from './backend/seed';
 import apiRouter from './backend/routes/index';
 import { errorHandler } from './backend/middlewares/error.middleware';
 
-// Port 3000 is required by the infrastructure proxy (never override or read from env)
-const PORT = 3000;
+const PREFERRED_PORT = 3000;
+let activePort = PREFERRED_PORT;
 const isProd = process.env.NODE_ENV === 'production';
 
 async function startServer() {
@@ -40,15 +40,31 @@ async function startServer() {
   app.use('/api', apiRouter);
 
   // 4. Start listening on port 3000 IMMEDIATELY so health probes & dev server checks pass instantly
-  await new Promise<void>((resolve) => {
-    server.listen(PORT, '0.0.0.0', () => {
-      console.log(`===================================================`);
-      console.log(`🚀 App running on http://localhost:${PORT}`);
-      console.log(`📦 Backend Layered Architecture (Model -> Service -> Controller -> Route)`);
-      console.log(`⚡ Express API endpoint: http://localhost:${PORT}/api`);
-      console.log(`===================================================`);
-      resolve();
-    });
+  await new Promise<void>((resolve, reject) => {
+    const tryListen = (port: number) => {
+      const handleError = (error: NodeJS.ErrnoException) => {
+        server.removeListener('error', handleError);
+        if (error.code === 'EADDRINUSE' && port < PREFERRED_PORT + 10) {
+          tryListen(port + 1);
+          return;
+        }
+        reject(error);
+      };
+
+      server.once('error', handleError);
+      server.listen(port, '0.0.0.0', () => {
+        activePort = port;
+        server.removeListener('error', handleError);
+        console.log(`===================================================`);
+        console.log(`🚀 App running on http://localhost:${activePort}`);
+        console.log(`📦 Backend Layered Architecture (Model -> Service -> Controller -> Route)`);
+        console.log(`⚡ Express API endpoint: http://localhost:${activePort}/api`);
+        console.log(`===================================================`);
+        resolve();
+      });
+    };
+
+    tryListen(PREFERRED_PORT);
   });
 
   // 5. Serve Frontend via Vite dev middleware or static dist
