@@ -13,7 +13,7 @@ export function FilterChip({ selected = false, count, className = '', children, 
             className={`filter-chip ${selected ? 'filter-chip--selected' : ''} ${className}`.trim()}
             {...props}
         >
-            <span>{children}</span>
+            <span className="filter-chip__label">{children}</span>
             {typeof count === 'number' ? <span className="chip-count">{count}</span> : null}
         </button>
     );

@@ -20,6 +20,7 @@ export type InterestSource = 'story_sheet' | 'nearby_duplicate' | 'my_reports';
 export type ReportAllowedAction =
   | 'add_interest'
   | 'remove_interest'
+  | 'toggle_interest'
   | 'send_message'
   | 'confirm_result'
   | 'request_rework'

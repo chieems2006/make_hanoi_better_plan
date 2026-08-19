@@ -2,8 +2,8 @@ import type { ReportPriority } from '@/types/report.types';
 
 export const HANOI_DEFAULT_VIEW = {
   center: {
-    lat: 21.0285,
-    lng: 105.8048,
+    lat: 21.0278,
+    lng: 105.8342,
   },
   zoom: 13,
   minZoom: 10,

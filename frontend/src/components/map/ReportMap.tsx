@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import L, { type LeafletEvent, type Map as LeafletMap, type Marker as LeafletMarker } from 'leaflet';
-import { Circle, MapContainer, Marker, TileLayer, Tooltip, useMap, useMapEvents } from 'react-leaflet';
+import { Circle, MapContainer, Marker, Popup, TileLayer, Tooltip, useMap, useMapEvents } from 'react-leaflet';
 import type { StoryReport } from '@/types/report.types';
+import type { SearchedLocationTarget } from './MapSearch';
 import { createReportBubbleIcon } from './ReportBubble';
 import { createReportClusterIcon, type ReportClusterData } from './ReportCluster';
 import 'leaflet/dist/leaflet.css';
@@ -28,6 +29,7 @@ interface ReportMapProps {
   reports: StoryReport[];
   selectedReport: StoryReport | null;
   userLocation: UserLocation | null;
+  searchedLocation?: SearchedLocationTarget | null;
   onOpenReport: (reportId: string, trigger: HTMLElement | null) => void;
   onMapReady: (map: LeafletMap) => void;
   onViewportChange: (viewport: ViewportSnapshot) => void;
@@ -62,24 +64,56 @@ function MapRuntimeBridge({
   const timerRef = useRef<number | null>(null);
   const map = useMap();
 
+  const onMapReadyRef = useRef(onMapReady);
+  const onViewportChangeRef = useRef(onViewportChange);
+  const onZoomChangeRef = useRef(onZoomChange);
+
+  useEffect(() => {
+    onMapReadyRef.current = onMapReady;
+    onViewportChangeRef.current = onViewportChange;
+    onZoomChangeRef.current = onZoomChange;
+  });
+
   const scheduleViewportUpdate = useCallback((): void => {
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     timerRef.current = window.setTimeout(() => {
-      onZoomChange(map.getZoom());
-      onViewportChange(snapshotBounds(map));
+      onZoomChangeRef.current(map.getZoom());
+      onViewportChangeRef.current(snapshotBounds(map));
     }, 320);
-  }, [map, onViewportChange, onZoomChange]);
+  }, [map]);
 
   useMapEvents({ moveend: scheduleViewportUpdate, zoomend: scheduleViewportUpdate });
 
   useEffect(() => {
-    onMapReady(map);
-    onZoomChange(map.getZoom());
-    onViewportChange(snapshotBounds(map));
+    onMapReadyRef.current(map);
+    onZoomChangeRef.current(map.getZoom());
+    onViewportChangeRef.current(snapshotBounds(map));
     return () => {
       if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     };
-  }, [map, onMapReady, onViewportChange, onZoomChange]);
+  }, [map]);
+
+  return null;
+}
+
+function MapInitializerController({
+  center,
+  zoom,
+  hasSelectedReport,
+}: {
+  center: [number, number];
+  zoom: number;
+  hasSelectedReport: boolean;
+}): null {
+  const map = useMap();
+  const initializedRef = useRef(false);
+
+  useEffect(() => {
+    if (!initializedRef.current && !hasSelectedReport) {
+      initializedRef.current = true;
+      map.setView(center, zoom, { animate: false });
+    }
+  }, [center, hasSelectedReport, map, zoom]);
 
   return null;
 }
@@ -122,6 +156,53 @@ function UserLocationLayer({ location }: { location: UserLocation | null }) {
         pathOptions={{ color: '#245CBA', fillColor: '#6EA8FE', fillOpacity: 0.16, weight: 2 }}
       />
       <Marker position={[location.latitude, location.longitude]} icon={icon} interactive={false} />
+    </>
+  );
+}
+
+function SearchedLocationLayer({ location }: { location: SearchedLocationTarget | null | undefined }) {
+  const icon = useMemo(
+    () =>
+      L.divIcon({
+        className: 'searched-location-pin',
+        html: `
+          <div class="searched-pin-wrapper">
+            <div class="searched-pin-ripple"></div>
+            <div class="searched-pin-marker">📍</div>
+          </div>
+        `,
+        iconSize: [36, 36],
+        iconAnchor: [18, 32],
+      }),
+    [],
+  );
+
+  if (!location) return null;
+
+  return (
+    <>
+      <Circle
+        center={[location.lat, location.lng]}
+        radius={160}
+        pathOptions={{ color: '#059669', fillColor: '#34d399', fillOpacity: 0.18, weight: 2 }}
+      />
+      <Marker position={[location.lat, location.lng]} icon={icon}>
+        <Popup className="searched-location-popup">
+          <div style={{ textAlign: 'center', padding: '0.2rem' }}>
+            <strong style={{ fontSize: '0.9rem', color: '#1e3a2b', display: 'block' }}>
+              📍 {location.name}
+            </strong>
+            {location.address && (
+              <span style={{ fontSize: '0.78rem', color: '#64748b', display: 'block', marginTop: '0.2rem' }}>
+                {location.address}
+              </span>
+            )}
+          </div>
+        </Popup>
+        <Tooltip direction="top" opacity={0.96} permanent={false}>
+          <strong>📍 {location.name}</strong>
+        </Tooltip>
+      </Marker>
     </>
   );
 }
@@ -183,12 +264,13 @@ export function ReportMap({
   reports,
   selectedReport,
   userLocation,
+  searchedLocation,
   onOpenReport,
   onMapReady,
   onViewportChange,
   onTileError,
   initialCenter = HANOI_CENTER,
-  initialZoom = 12,
+  initialZoom = 13,
 }: ReportMapProps) {
   const [zoom, setZoom] = useState(initialZoom);
   const mapItems = useMemo(() => buildClusters(reports, zoom), [reports, zoom]);
@@ -207,9 +289,11 @@ export function ReportMap({
       className="leaflet-story-map"
     >
       <TileLayer url={tileUrl} attribution={attribution} maxZoom={19} eventHandlers={{ tileerror: onTileError }} />
+      <MapInitializerController center={initialCenter} zoom={initialZoom} hasSelectedReport={Boolean(selectedReport)} />
       <MapRuntimeBridge onMapReady={onMapReady} onViewportChange={onViewportChange} onZoomChange={setZoom} />
       <SelectedReportController report={selectedReport} />
       <UserLocationLayer location={userLocation} />
+      <SearchedLocationLayer location={searchedLocation} />
 
       {mapItems.map((item) => {
         if ('reportIds' in item) return <ClusterMarker key={item.id} cluster={item} reports={reports} />;
@@ -224,7 +308,7 @@ export function ReportMap({
             eventHandlers={{
               click: (event: LeafletEvent) => {
                 const marker = event.target as LeafletMarker;
-                onOpenReport(report.id, marker.getElement());
+                onOpenReport(report.id, marker.getElement() ?? null);
               },
             }}
           >

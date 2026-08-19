@@ -15,8 +15,9 @@ type AuthServiceWithLogout = typeof authService & {
 };
 
 function isSessionRejected(error: unknown) {
-  if (!isAxiosError(error)) return false;
-  return error.response?.status === 401 || error.response?.status === 403;
+  if (!isAxiosError(error)) return true;
+  const status = error.response?.status;
+  return status === 401 || status === 403 || status === 404;
 }
 
 /**
@@ -47,6 +48,7 @@ export function useAuth() {
   useEffect(() => {
     if (!currentUserQuery.error || !isSessionRejected(currentUserQuery.error)) return;
     sessionStorage.removeItem(ACCESS_TOKEN_STORAGE_KEY);
+    sessionStorage.removeItem('mock_user_session');
     setUser(null);
     queryClient.removeQueries({ queryKey: QUERY_KEYS.auth.me });
   }, [currentUserQuery.error, queryClient, setUser]);

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
-import { UserProfile } from '../../../types/auth.types';
+import { LogoMark } from '@/components/common/LogoMark';
+import type { UserProfile } from '@/types/auth.types';
 
 /**
  * Interface cho Props của PublicLayout
@@ -90,15 +91,13 @@ export function PublicLayout({
 
           {/* LOGO & HỆ THỐNG */}
           <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
-            <div className="w-10 h-10 rounded-xl bg-[#407F3E] text-white flex items-center justify-center font-bold text-lg shadow-md shadow-[#407F3E]/20 group-hover:scale-105 transition-transform">
-              HN
-            </div>
+            <LogoMark size={40} />
             <div className="hidden sm:block">
               <span className="font-extrabold text-base lg:text-lg tracking-tight text-slate-900 block leading-none">
-                Make HN Better
+                HANOI GUARD
               </span>
               <span className="text-[11px] font-medium text-[#407F3E] tracking-wide block mt-0.5">
-                Hanoi Garden Story Map
+                Make Ha Noi Better
               </span>
             </div>
           </Link>

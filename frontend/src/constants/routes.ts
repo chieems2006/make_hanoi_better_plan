@@ -1,8 +1,10 @@
 export const ROUTES = {
   HOME: '/',
+  INTRO: '/intro',
   LOGIN: '/login',
   REGISTER: '/register',
   CREATE_REPORT: '/reports/new',
+  REPORT_DETAIL: '/reports/:id',
   MY_REPORTS: '/my-reports',
 
   STAFF_TASKS: '/staff/tasks',

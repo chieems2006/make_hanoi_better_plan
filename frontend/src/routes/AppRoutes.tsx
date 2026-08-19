@@ -10,6 +10,10 @@ const HomePage = lazy(async () => {
   const module = await import('@/pages/Home/HomePage');
   return { default: module.HomePage };
 });
+const IntroPage = lazy(async () => {
+  const module = await import('@/pages/Intro/IntroPage');
+  return { default: module.IntroPage };
+});
 const LoginPage = lazy(async () => {
   const module = await import('@/pages/Login/LoginPage');
   return { default: module.LoginPage };
@@ -21,6 +25,10 @@ const RegisterPage = lazy(async () => {
 const CreateReportPage = lazy(async () => {
   const module = await import('@/pages/CreateReport/CreateReportPage');
   return { default: module.CreateReportPage };
+});
+const ReportDetailPage = lazy(async () => {
+  const module = await import('@/pages/ReportDetail/ReportDetailPage');
+  return { default: module.ReportDetailPage };
 });
 const MyReportsPage = lazy(async () => {
   const module = await import('@/pages/MyReports/MyReportsPage');
@@ -49,6 +57,8 @@ export function AppRoutes() {
       <Routes>
         {/* Bản đồ công khai là màn hình mặc định cho mọi vai trò. */}
         <Route path={ROUTES.HOME} element={<HomePage />} />
+        <Route path={ROUTES.INTRO} element={<IntroPage />} />
+        <Route path={ROUTES.REPORT_DETAIL} element={<ReportDetailPage />} />
 
         <Route element={<PublicOnlyRoute />}>
           <Route path={ROUTES.LOGIN} element={<LoginPage />} />

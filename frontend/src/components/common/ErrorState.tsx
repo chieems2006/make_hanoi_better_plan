@@ -1,1 +1,1 @@
-export function ErrorState({ message }: { message: string }) { return <div role="alert">{message}</div>; }
+export { ErrorState, type ErrorStateProps } from '@/common/ErrorState';

@@ -1,1 +1,1 @@
-export function LoadingSpinner() { return <div role="status">Đang tải…</div>; }
+export { LoadingSpinner, type LoadingSpinnerProps } from '@/common/LoadingSpinner';

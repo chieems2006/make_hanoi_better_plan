@@ -1,14 +1,11 @@
-@import './map.css';
-@import './story-sheet.css';
-@import './accessibility.css';
-
 *, *::before, *::after { box-sizing: border-box; }
 
 html, body, #root {
   width: 100%;
+  height: 100%;
   min-width: 320px;
-  min-height: 100%;
   margin: 0;
+  padding: 0;
 }
 
 html { background: var(--color-surface-muted); }
@@ -80,6 +77,96 @@ h1, h2, h3, p { margin-block-start: 0; }
   text-transform: uppercase;
 }
 
+/* Base & Variant Button Styles */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-weight: 700;
+  font-size: 0.88rem;
+  border-radius: var(--radius-pill, 9999px);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  line-height: 1.25;
+}
+
+.button--medium {
+  min-height: 40px;
+  padding: 0.45rem 1.15rem;
+}
+
+.button--small {
+  min-height: 34px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.82rem;
+}
+
+.button--large {
+  min-height: 48px;
+  padding: 0.65rem 1.4rem;
+  font-size: 0.95rem;
+}
+
+.button--primary {
+  background: var(--color-action, #407f3e);
+  color: #ffffff;
+  border-color: var(--color-action, #407f3e);
+  box-shadow: 0 4px 12px rgba(64, 127, 62, 0.22);
+}
+.button--primary:hover:not(:disabled) {
+  background: var(--color-action-hover, #326a32);
+  border-color: var(--color-action-hover, #326a32);
+}
+
+.button--secondary {
+  background: #ffffff;
+  color: var(--color-text, #20262b);
+  border-color: var(--color-border, #d9dfd9);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.button--secondary:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.button--neutral {
+  background: #eae6d7;
+  color: #2d3728;
+  border-color: transparent;
+  font-weight: 700;
+}
+.button--neutral:hover:not(:disabled) {
+  background: #dfdac9;
+}
+
+.button--warning {
+  background: #db5e5e;
+  color: #ffffff;
+  border-color: transparent;
+  font-weight: 800;
+}
+.button--warning:hover:not(:disabled) {
+  background: #c84d4d;
+}
+
+.button--ghost {
+  background: transparent;
+  color: var(--color-text, #20262b);
+  border-color: transparent;
+}
+.button--ghost:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
 .surface-card {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -125,6 +212,40 @@ h1, h2, h3, p { margin-block-start: 0; }
 }
 
 @keyframes skeleton-shimmer { to { background-position: -200% 0; } }
+
+/* Global Smooth Page & View Transitions */
+.map-page,
+.auth-page,
+.portal-page,
+.wizard-page,
+.admin-page,
+.staff-page,
+.report-detail-page,
+.admin-dashboard,
+.staff-tasks-page,
+.portal-content {
+  animation: page-fade-slide 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes page-fade-slide {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Micro-interaction for buttons */
+button:not(:disabled):active,
+.button:not(:disabled):active,
+.button-link:not(:disabled):active {
+  transform: scale(0.97);
+  transition: transform 0.1s ease;
+}
 
 @media (max-width: 767px) {
   body { font-size: 0.975rem; }

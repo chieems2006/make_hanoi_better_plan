@@ -35,12 +35,12 @@ export function OverviewTab({ report, onToggleInterest, isInterestPending }: Ove
         <div className="story-overview-grid">
             <article className="story-copy">
                 <div className="tag-row">
-                    <span className="tag" style={{ borderColor: report.category.color }}>
+                    <span className="tag tag--category" style={{ borderColor: report.category.color, color: report.category.color, backgroundColor: `${report.category.color}18` }}>
                         <i className="tag-color" style={{ background: report.category.color }} aria-hidden="true" />
                         {report.category.name}
                     </span>
-                    <span className="tag tag--attention">{priorityLabel[report.priority]}</span>
-                    <span className="tag tag--neutral">{statusLabel[report.status]}</span>
+                    <span className={`tag tag--priority priority-${report.priority}`}>{priorityLabel[report.priority]}</span>
+                    <span className={`tag tag--status status-${report.status}`}>{statusLabel[report.status]}</span>
                 </div>
                 <span className="report-code">{report.code}</span>
                 <h2 id="story-sheet-title" tabIndex={-1}>{report.title}</h2>

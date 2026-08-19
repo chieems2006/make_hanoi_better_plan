@@ -1,10 +1,11 @@
 /**
- * Cấu hình hiển thị chung của Make HN Better.
+ * Cấu hình hiển thị chung của HANOI GUARD — Make Ha Noi Better.
  * Thời gian từ API vẫn phải là UTC ISO 8601; frontend chỉ chuyển sang múi giờ hiển thị.
  */
 export const APP_CONFIG = {
-  name: 'Make HN Better',
-  shortName: 'MHB',
+  name: 'HANOI GUARD',
+  tagline: 'Make Ha Noi Better',
+  shortName: 'HG',
   locale: 'vi-VN',
   timeZone: 'Asia/Bangkok',
   defaultPageSize: 20,

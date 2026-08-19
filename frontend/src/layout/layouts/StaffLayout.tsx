@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
-import { UserProfile } from '../../../types/auth.types';
+import type { UserProfile } from '@/types/auth.types';
 
 /**
  * Props Interface cho StaffLayout

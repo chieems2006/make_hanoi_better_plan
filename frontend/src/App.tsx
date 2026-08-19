@@ -1,2 +1,11 @@
 import { AppRoutes } from '@/routes/AppRoutes';
-export default function App() { return <AppRoutes />; }
+import { ToastProvider } from '@/components/ui/Toast';
+
+export default function App() {
+  return (
+    <ToastProvider>
+      <AppRoutes />
+    </ToastProvider>
+  );
+}
+

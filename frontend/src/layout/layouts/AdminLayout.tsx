@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
-import { UserProfile } from '../../../types/auth.types';
+import { LogoMark } from '@/components/common/LogoMark';
+import type { UserProfile } from '@/types/auth.types';
 
 /**
  * Props Interface cho AdminLayout
@@ -144,22 +145,20 @@ export function AdminLayout({
           - Slide-over trên Mobile (z-50)
           ========================================================================= */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-slate-900 text-white flex flex-col justify-between transition-transform duration-300 ease-in-out lg:translate-x-0 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-[#152a1f] text-white flex flex-col justify-between transition-transform duration-300 ease-in-out lg:translate-x-0 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
       >
         {/* SIDEBAR HEADER */}
         <div>
-          <div className="h-16 px-6 flex items-center justify-between border-b border-slate-800">
+          <div className="h-16 px-6 flex items-center justify-between border-b border-[#213f2f]">
             <Link to="/admin/dashboard" className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#407F3E] text-white flex items-center justify-center font-bold text-base shadow-md shadow-[#407F3E]/30">
-                HN
-              </div>
+              <LogoMark size={36} variant="dark" />
               <div>
                 <span className="font-extrabold text-sm tracking-tight text-white block leading-none">
-                  Make HN Better
+                  HANOI GUARD
                 </span>
-                <span className="text-[10px] font-bold text-[#DBD468] tracking-wider uppercase block mt-1">
-                  Command Center
+                <span className="text-[10px] font-bold text-[#89b449] tracking-wider uppercase block mt-1">
+                  Make Ha Noi Better
                 </span>
               </div>
             </Link>
@@ -173,7 +172,7 @@ export function AdminLayout({
 
           {/* SIDEBAR MENU LINKS */}
           <nav className="p-4 space-y-1.5 overflow-y-auto">
-            <p className="px-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+            <p className="px-3 text-[11px] font-bold text-emerald-400 uppercase tracking-wider mb-2">
               Quản trị hệ thống
             </p>
             {ADMIN_MENU_ITEMS.map((item) => {
@@ -184,18 +183,18 @@ export function AdminLayout({
                   to={item.path}
                   onClick={() => setIsSidebarOpen(false)}
                   className={`flex items-center justify-between px-3.5 py-3 rounded-xl text-xs font-semibold min-h-[44px] transition-all ${isActive
-                      ? 'bg-[#407F3E] text-white shadow-lg shadow-[#407F3E]/30 font-bold translate-x-1'
-                      : 'text-slate-300 hover:bg-slate-800/90 hover:text-white'
+                      ? 'bg-[#1e3a2b] text-white border-l-4 border-[#89b449] shadow-lg font-bold translate-x-1'
+                      : 'text-slate-300 hover:bg-[#1e3a2b]/60 hover:text-white'
                     }`}
                 >
                   <div className="flex items-center gap-3">
-                    <span className={isActive ? 'text-white' : 'text-slate-400'}>
+                    <span className={isActive ? 'text-[#89b449]' : 'text-slate-400'}>
                       {item.icon}
                     </span>
                     <span>{item.label}</span>
                   </div>
                   {item.badge && (
-                    <span className="px-2 py-0.5 text-[10px] font-extrabold bg-[#DBD468] text-slate-900 rounded-full">
+                    <span className="px-2 py-0.5 text-[10px] font-extrabold bg-[#89b449] text-[#1e3a2b] rounded-full">
                       {item.badge}
                     </span>
                   )}

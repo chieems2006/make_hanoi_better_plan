@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { LogoMark } from '@/components/common/LogoMark';
 import { Button } from '@/components/ui/Button';
 import { PASSWORD_VALIDATION } from '@/constants/validation.constants';
 import { ROUTES } from '@/constants/routes';
@@ -74,7 +75,7 @@ export function RegisterPage() {
       await register({
         fullName: form.fullName.trim(),
         email: form.email.trim().toLowerCase(),
-        phone: form.phone.trim() || undefined,
+        phone: (form.phone ?? '').trim() || undefined,
         password: form.password,
         consentAccepted: form.consentAccepted,
       });
@@ -88,11 +89,12 @@ export function RegisterPage() {
 
   return (
     <main className="auth-page auth-page--register">
-      <section className="auth-brand-panel" aria-label="Giới thiệu đăng ký">
+      <section className="auth-brand-panel" aria-label="Giới thiệu đăng ký HANOI GUARD">
         <Link className="auth-brand" to={ROUTES.HOME}>
-          <span className="auth-brand__mark" aria-hidden="true">HN</span>
-          <span><strong>Make HN Better</strong><small>Hanoi Garden Story Map</small></span>
+          <LogoMark />
+          <span><strong>HANOI GUARD</strong><small>Make Ha Noi Better</small></span>
         </Link>
+
         <div className="auth-brand-panel__content">
           <p className="eyebrow">Tài khoản người dân</p>
           <h1>Gửi phản ánh có vị trí, ảnh và mã theo dõi rõ ràng.</h1>
@@ -101,6 +103,14 @@ export function RegisterPage() {
             <li>Đồng quan điểm với vấn đề đã tồn tại.</li>
             <li>Xác nhận kết quả hoặc yêu cầu xử lý lại.</li>
           </ul>
+        </div>
+
+        <div className="citizen-pledge-box" style={{ marginTop: 'auto', background: 'rgba(255, 255, 255, 0.08)', border: '1px solid rgba(255, 255, 255, 0.15)', borderRadius: '0.85rem', padding: '1rem 1.1rem', display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+          <span style={{ fontSize: '1.4rem' }}>🛡️</span>
+          <div>
+            <strong style={{ display: 'block', fontSize: '0.85rem', color: '#ffffff', marginBottom: '0.15rem' }}>Cam kết bảo mật &amp; Minh bạch</strong>
+            <small style={{ fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.75)', lineHeight: 1.4, display: 'block' }}>Thông tin phản ánh được mã hóa và đồng bộ trực tiếp tới cơ quan quản lý chuyên trách.</small>
+          </div>
         </div>
       </section>
 
@@ -155,6 +165,10 @@ export function RegisterPage() {
           </form>
 
           <p className="auth-switch">Đã có tài khoản? <Link to={ROUTES.LOGIN}>Đăng nhập</Link></p>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.75rem', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <Link className="back-link" to={ROUTES.HOME} style={{ margin: 0 }}>← Quay lại bản đồ công khai</Link>
+            <Link to={ROUTES.INTRO} style={{ fontSize: '0.82rem', fontWeight: 700, color: '#059669', textDecoration: 'none' }}>🌿 Trang giới thiệu →</Link>
+          </div>
         </div>
       </section>
     </main>

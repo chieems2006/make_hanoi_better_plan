@@ -31,3 +31,4 @@ export function createReportClusterIcon(cluster: ReportClusterData): L.DivIcon {
         iconSize: [size + 12, size + 12],
         iconAnchor: [(size + 12) / 2, (size + 12) / 2],
     });
+}
