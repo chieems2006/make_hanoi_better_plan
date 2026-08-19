@@ -46,7 +46,7 @@ function reportMatchesQuery(report: StoryReport, rawQuery: string): boolean {
 
 export function HomePage() {
   const [reports, setReports] = useState<StoryReport[]>(initialMapReports);
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [searchText, setSearchText] = useState(searchParams.get(ROUTE_QUERY_KEYS.SEARCH) ?? '');
   const [mapMode, setMapMode] = useState<'map' | 'list'>('map');
   const [map, setMap] = useState<LeafletMap | null>(null);
@@ -103,23 +103,22 @@ export function HomePage() {
   const openReport = useCallback(
     (reportId: string, trigger: HTMLElement | null): void => {
       lastTriggerRef.current = trigger;
-      const next = new URLSearchParams(window.location.search);
-      next.set(ROUTE_QUERY_KEYS.REPORT_ID, reportId);
-      navigateWithParams(next, { state: { storySheetOpenedHere: true } });
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        next.set(ROUTE_QUERY_KEYS.REPORT_ID, reportId);
+        return next;
+      }, { replace: false });
     },
-    [navigateWithParams],
+    [setSearchParams],
   );
 
   const closeSheet = useCallback((): void => {
     const closingId = selectedReportId;
-    const state = location.state;
-    if (state && typeof state === 'object' && 'storySheetOpenedHere' in state) {
-      navigate(-1);
-    } else {
-      const next = new URLSearchParams(window.location.search);
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
       next.delete(ROUTE_QUERY_KEYS.REPORT_ID);
-      navigateWithParams(next, { replace: true });
-    }
+      return next;
+    }, { replace: true });
 
     window.setTimeout(() => {
       if (lastTriggerRef.current) {
@@ -130,14 +129,16 @@ export function HomePage() {
       const bubbleCore = document.querySelector<HTMLElement>(`[data-report-id="${closingId}"]`);
       bubbleCore?.closest<HTMLElement>('.leaflet-marker-icon')?.focus();
     }, 120);
-  }, [location.state, navigate, navigateWithParams, selectedReportId]);
+  }, [selectedReportId, setSearchParams]);
 
   const navigateReport = (direction: -1 | 1): void => {
     const nextReport = filteredReports[selectedIndex + direction];
     if (!nextReport) return;
-    const next = new URLSearchParams(window.location.search);
-    next.set(ROUTE_QUERY_KEYS.REPORT_ID, nextReport.id);
-    navigateWithParams(next, { replace: true, state: location.state });
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.set(ROUTE_QUERY_KEYS.REPORT_ID, nextReport.id);
+      return next;
+    }, { replace: true });
   };
 
   const toggleInterest = (): void => {
@@ -205,19 +206,23 @@ export function HomePage() {
   );
 
   const selectCategory = (categoryId: string): void => {
-    const next = new URLSearchParams(window.location.search);
-    if (categoryId === 'all') next.delete(ROUTE_QUERY_KEYS.CATEGORY);
-    else next.set(ROUTE_QUERY_KEYS.CATEGORY, categoryId);
-    next.delete(ROUTE_QUERY_KEYS.REPORT_ID);
-    navigateWithParams(next, { replace: true });
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (categoryId === 'all') next.delete(ROUTE_QUERY_KEYS.CATEGORY);
+      else next.set(ROUTE_QUERY_KEYS.CATEGORY, categoryId);
+      next.delete(ROUTE_QUERY_KEYS.REPORT_ID);
+      return next;
+    }, { replace: true });
   };
 
   const handleSearch = (): void => {
-    const next = new URLSearchParams(window.location.search);
     const query = searchText.trim();
-    if (query) next.set(ROUTE_QUERY_KEYS.SEARCH, query);
-    else next.delete(ROUTE_QUERY_KEYS.SEARCH);
-    navigateWithParams(next, { replace: true, state: location.state });
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (query) next.set(ROUTE_QUERY_KEYS.SEARCH, query);
+      else next.delete(ROUTE_QUERY_KEYS.SEARCH);
+      return next;
+    }, { replace: true });
 
     if (!query) return;
     const match = reports.find((report) => {
@@ -234,20 +239,24 @@ export function HomePage() {
 
   const resetToHanoiCenter = useCallback(() => {
     map?.flyTo(HANOI_CENTER, 13, { duration: 0.55 });
-    const next = new URLSearchParams(window.location.search);
-    next.delete(ROUTE_QUERY_KEYS.LATITUDE);
-    next.delete(ROUTE_QUERY_KEYS.LONGITUDE);
-    next.delete(ROUTE_QUERY_KEYS.ZOOM);
-    next.delete(ROUTE_QUERY_KEYS.REPORT_ID);
-    navigateWithParams(next, { replace: true });
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.delete(ROUTE_QUERY_KEYS.LATITUDE);
+      next.delete(ROUTE_QUERY_KEYS.LONGITUDE);
+      next.delete(ROUTE_QUERY_KEYS.ZOOM);
+      next.delete(ROUTE_QUERY_KEYS.REPORT_ID);
+      return next;
+    }, { replace: true });
     showToast('Đã di chuyển về trung tâm Thủ đô Hà Nội.', 'info');
-  }, [map, navigateWithParams, showToast]);
+  }, [map, setSearchParams, showToast]);
 
   const clearFilters = (): void => {
     setSearchText('');
-    const next = new URLSearchParams(window.location.search);
-    [ROUTE_QUERY_KEYS.CATEGORY, ROUTE_QUERY_KEYS.SEARCH, ROUTE_QUERY_KEYS.REPORT_ID].forEach((key) => next.delete(key));
-    navigateWithParams(next, { replace: true });
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      [ROUTE_QUERY_KEYS.CATEGORY, ROUTE_QUERY_KEYS.SEARCH, ROUTE_QUERY_KEYS.REPORT_ID].forEach((key) => next.delete(key));
+      return next;
+    }, { replace: true });
   };
 
   const locateUser = (): void => {

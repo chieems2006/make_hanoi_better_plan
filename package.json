@@ -6,9 +6,9 @@
   ],
   "scripts": {
     "dev": "tsx server.ts",
-    "start": "tsx server.ts",
-    "build": "npm run build --workspace=frontend",
-    "preview": "tsx server.ts"
+    "start": "node dist/server.cjs",
+    "build": "npm run build --workspace=frontend && esbuild server.ts --bundle --platform=node --target=node22 --outfile=dist/server.cjs --format=cjs --packages=external",
+    "preview": "node dist/server.cjs"
   },
   "devDependencies": {
     "@types/bcryptjs": "^3.0.0",
@@ -17,7 +17,8 @@
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.1.2",
-    "vite": "^8.2.0"
+    "esbuild": "^0.28.2",
+    "vite": "^5.4.14"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

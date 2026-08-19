@@ -66,49 +66,91 @@ export function StorySheet({
     };
 
     return (
-        <section className="story-sheet" aria-labelledby="story-sheet-title">
-            <div className="story-accent" style={{ backgroundColor: report.category.color }} aria-hidden="true" />
-            <header className="story-sheet-header">
-                <div className="story-tabs" role="tablist" aria-label="Nội dung phản ánh">
-                    {tabs.map((tab, index) => (
+        <>
+            <div
+                className="story-sheet-backdrop"
+                onClick={onClose}
+                aria-hidden="true"
+                title="Bấm để đóng"
+            />
+            <section
+                className="story-sheet"
+                aria-labelledby="story-sheet-title"
+                onClick={(e) => e.stopPropagation()}
+            >
+                <div
+                    className="story-sheet-handle-bar"
+                    onClick={onClose}
+                    title="Kéo hoặc bấm để đóng"
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onClose(); }}
+                >
+                    <span className="story-sheet-handle" />
+                </div>
+                <div className="story-accent" style={{ backgroundColor: report.category.color }} aria-hidden="true" />
+                <header className="story-sheet-header">
+                    <div className="story-tabs" role="tablist" aria-label="Nội dung phản ánh">
+                        {tabs.map((tab, index) => (
+                            <button
+                                key={tab}
+                                ref={(element: HTMLButtonElement | null) => { tabRefs.current[index] = element; }}
+                                type="button"
+                                role="tab"
+                                aria-selected={activeTab === tab}
+                                aria-controls={`story-panel-${tab}`}
+                                tabIndex={activeTab === tab ? 0 : -1}
+                                className={`story-tab ${activeTab === tab ? 'story-tab--active' : ''}`}
+                                onClick={() => setActiveTab(tab)}
+                                onKeyDown={(event: ReactKeyboardEvent<HTMLButtonElement>) => handleTabKeyboard(event, index)}
+                            >
+                                {tabLabel[tab]}
+                            </button>
+                        ))}
+                    </div>
+                    <div className="story-navigation">
+                        <span className="selected-label">{report.code}</span>
+                        <Button type="button" variant="neutral" size="small" disabled={!hasPrevious} onClick={onPrevious}>◀ Trước</Button>
+                        <Button type="button" variant="neutral" size="small" disabled={!hasNext} onClick={onNext}>Sau ▶</Button>
                         <button
-                            key={tab}
-                            ref={(element: HTMLButtonElement | null) => { tabRefs.current[index] = element; }}
                             type="button"
-                            role="tab"
-                            aria-selected={activeTab === tab}
-                            aria-controls={`story-panel-${tab}`}
-                            tabIndex={activeTab === tab ? 0 : -1}
-                            className={`story-tab ${activeTab === tab ? 'story-tab--active' : ''}`}
-                            onClick={() => setActiveTab(tab)}
-                            onKeyDown={(event: ReactKeyboardEvent<HTMLButtonElement>) => handleTabKeyboard(event, index)}
+                            className="story-close-btn"
+                            onClick={onClose}
+                            aria-label="Đóng bảng phản ánh"
+                            title="Đóng (Esc)"
                         >
-                            {tabLabel[tab]}
+                            ✕ Đóng
                         </button>
-                    ))}
-                </div>
-                <div className="story-navigation">
-                    <span className="selected-label">{report.code}</span>
-                    <Button variant="neutral" size="small" disabled={!hasPrevious} onClick={onPrevious}>Trước</Button>
-                    <Button variant="neutral" size="small" disabled={!hasNext} onClick={onNext}>Sau</Button>
-                    <Button variant="warning" size="small" onClick={onClose} aria-label="Đóng Story Sheet">Đóng</Button>
-                </div>
-            </header>
+                    </div>
+                </header>
 
-            <div id={`story-panel-${activeTab}`} className="story-sheet-body" role="tabpanel" aria-label={tabLabel[activeTab]}>
-                {activeTab === 'overview' ? (
-                    <OverviewTab report={report} onToggleInterest={onToggleInterest} isInterestPending={isInterestPending} />
-                ) : null}
-                {activeTab === 'progress' ? <TimelineTab report={report} /> : null}
-                {activeTab === 'images' ? <ImagesTab report={report} /> : null}
-                {activeTab === 'discussion' ? <MessagesTab report={report} /> : null}
-            </div>
+                <div
+                    key={`${report.id}-${activeTab}`}
+                    id={`story-panel-${activeTab}`}
+                    className="story-sheet-body story-panel-anim"
+                    role="tabpanel"
+                    aria-label={tabLabel[activeTab]}
+                >
+                    {activeTab === 'overview' ? (
+                        <OverviewTab report={report} onToggleInterest={onToggleInterest} isInterestPending={isInterestPending} />
+                    ) : null}
+                    {activeTab === 'progress' ? <TimelineTab report={report} /> : null}
+                    {activeTab === 'images' ? <ImagesTab report={report} /> : null}
+                    {activeTab === 'discussion' ? <MessagesTab report={report} /> : null}
+                </div>
 
-            <footer className="story-mobile-navigation" aria-label="Điều hướng phản ánh trên mobile">
-                <Button variant="neutral" size="small" disabled={!hasPrevious} onClick={onPrevious}>Trước</Button>
-                <span>{!hasPrevious ? 'Đầu danh sách' : !hasNext ? 'Cuối danh sách' : 'Trong danh sách'}</span>
-                <Button variant="neutral" size="small" disabled={!hasNext} onClick={onNext}>Sau</Button>
-            </footer>
-        </section>
+                <footer className="story-mobile-navigation" aria-label="Điều hướng phản ánh trên mobile">
+                    <Button type="button" variant="neutral" size="small" disabled={!hasPrevious} onClick={onPrevious}>◀ Trước</Button>
+                    <button
+                        type="button"
+                        className="story-close-btn-mobile"
+                        onClick={onClose}
+                    >
+                        ✕ Đóng
+                    </button>
+                    <Button type="button" variant="neutral" size="small" disabled={!hasNext} onClick={onNext}>Sau ▶</Button>
+                </footer>
+            </section>
+        </>
     );
 }

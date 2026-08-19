@@ -213,6 +213,40 @@ h1, h2, h3, p { margin-block-start: 0; }
 
 @keyframes skeleton-shimmer { to { background-position: -200% 0; } }
 
+/* Global Smooth Page & View Transitions */
+.map-page,
+.auth-page,
+.portal-page,
+.wizard-page,
+.admin-page,
+.staff-page,
+.report-detail-page,
+.admin-dashboard,
+.staff-tasks-page,
+.portal-content {
+  animation: page-fade-slide 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes page-fade-slide {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Micro-interaction for buttons */
+button:not(:disabled):active,
+.button:not(:disabled):active,
+.button-link:not(:disabled):active {
+  transform: scale(0.97);
+  transition: transform 0.1s ease;
+}
+
 @media (max-width: 767px) {
   body { font-size: 0.975rem; }
   :where(button, [role='button'], input, select) { min-height: var(--control-min-size); }

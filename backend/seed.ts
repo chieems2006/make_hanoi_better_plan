@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import { User } from './models/User';
 import { Category } from './models/Category';
@@ -5,6 +6,10 @@ import { Ward } from './models/Ward';
 import { Report } from './models/Report';
 
 export async function seedInitialData(): Promise<void> {
+  if (mongoose.connection.readyState !== 1) {
+    console.log('Skipping database seeding: MongoDB is not connected.');
+    return;
+  }
   try {
     const userCount = await User.countDocuments();
     if (userCount > 0) {

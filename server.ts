@@ -3,6 +3,7 @@ import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import path from 'path';
 import dotenv from 'dotenv';
+import http from 'http';
 
 dotenv.config();
 
@@ -11,16 +12,18 @@ import { seedInitialData } from './backend/seed';
 import apiRouter from './backend/routes/index';
 import { errorHandler } from './backend/middlewares/error.middleware';
 
-const PORT = Number(process.env.PORT) || 3000;
-const HOST = process.env.HOST || '127.0.0.1';
+// Port 3000 is required by the infrastructure proxy (never override or read from env)
+const PORT = 3000;
 const isProd = process.env.NODE_ENV === 'production';
 
 async function startServer() {
   const app = express();
+  const server = http.createServer(app);
 
-  // 1. Connect MongoDB and Seed initial data
-  await connectDB();
-  await seedInitialData();
+  // 1. Health check endpoint for Cloud Run and monitoring
+  app.get('/health', (_req, res) => {
+    res.json({ status: 'ok', timestamp: new Date().toISOString() });
+  });
 
   // 2. Middlewares
   app.use(
@@ -36,12 +39,19 @@ async function startServer() {
   // 3. API Routes
   app.use('/api', apiRouter);
 
-  // Health check endpoint
-  app.get('/health', (_req, res) => {
-    res.json({ status: 'ok', timestamp: new Date().toISOString() });
+  // 4. Start listening on port 3000 IMMEDIATELY so health probes & dev server checks pass instantly
+  await new Promise<void>((resolve) => {
+    server.listen(PORT, '0.0.0.0', () => {
+      console.log(`===================================================`);
+      console.log(`🚀 App running on http://localhost:${PORT}`);
+      console.log(`📦 Backend Layered Architecture (Model -> Service -> Controller -> Route)`);
+      console.log(`⚡ Express API endpoint: http://localhost:${PORT}/api`);
+      console.log(`===================================================`);
+      resolve();
+    });
   });
 
-  // 4. Serve Frontend via Vite dev middleware or static dist
+  // 5. Serve Frontend via Vite dev middleware or static dist
   if (!isProd) {
     console.log('Starting Vite development middleware on single port...');
     const { createServer: createViteServer } = await import('vite');
@@ -56,23 +66,20 @@ async function startServer() {
     console.log('Serving production static build from frontend/dist...');
     const distPath = path.resolve(process.cwd(), 'frontend/dist');
     app.use(express.static(distPath));
-    app.get('*', (_req, res) => {
+    app.use((_req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }
 
-  // 5. Global Error Handler
+  // 6. Global Error Handler
   app.use(errorHandler);
 
-  // 6. Listen
-  app.listen(PORT, HOST, () => {
-    const displayHost = HOST === '0.0.0.0' ? 'localhost' : HOST;
-    console.log(`===================================================`);
-    console.log(`🚀 App running on http://${displayHost}:${PORT}`);
-    console.log(`📦 Backend Layered Architecture (Model -> Service -> Controller -> Route)`);
-    console.log(`⚡ Express API endpoint: http://${displayHost}:${PORT}/api`);
-    console.log(`===================================================`);
-  });
+  // 7. Initialize Database and Seed data in background (non-blocking)
+  connectDB()
+    .then(() => seedInitialData())
+    .catch((err) => {
+      console.warn('Background database initialization warning:', err);
+    });
 }
 
 startServer().catch((err) => {

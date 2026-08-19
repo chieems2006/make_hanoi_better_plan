@@ -1,36 +1,87 @@
+/* Story Sheet Backdrop & Overlay */
+.story-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1190;
+  animation: story-backdrop-fade-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  cursor: pointer;
+}
+
+@keyframes story-backdrop-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* Story Sheet Container & Typography */
 .story-sheet {
   position: fixed;
-  z-index: var(--z-story-sheet, 1100);
+  z-index: 1200;
   right: 1.25rem;
   bottom: 1.25rem;
   left: 1.25rem;
   max-width: 920px;
   margin: 0 auto;
-  height: 510px;
+  height: 520px;
   min-height: 460px;
   max-height: calc(85vh - 20px);
   background: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--color-border, #cbd5e1);
-  border-radius: 1.25rem;
-  box-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.22), 0 0 1px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  border-radius: 1.5rem;
+  box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.28), 0 0 1px rgba(0, 0, 0, 0.12);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: story-sheet-slide-up 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: story-sheet-pop-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
 }
 
-@keyframes story-sheet-slide-up {
-  from {
+@keyframes story-sheet-pop-up {
+  0% {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(90px) scale(0.95);
   }
-  to {
+  60% {
     opacity: 1;
-    transform: translateY(0);
   }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Grab handle at the top of sheet */
+.story-sheet-handle-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0 0.35rem;
+  background: #ffffff;
+  cursor: pointer;
+  border-top-left-radius: 1.5rem;
+  border-top-right-radius: 1.5rem;
+}
+
+.story-sheet-handle {
+  width: 44px;
+  height: 4.5px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  transition: background-color 0.2s ease, width 0.2s ease;
+}
+
+.story-sheet-handle-bar:hover .story-sheet-handle {
+  background: #94a3b8;
+  width: 52px;
 }
 
 .story-accent {
@@ -38,7 +89,24 @@
   width: 100%;
   flex-shrink: 0;
   background-color: var(--color-action, #407F3E);
-  transition: background-color 0.2s ease;
+  transition: background-color 0.3s ease;
+}
+
+/* Tab Panel Animation */
+.story-panel-anim {
+  animation: story-panel-slide-fade 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes story-panel-slide-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Header & Tabs */
@@ -96,6 +164,52 @@
   align-items: center;
   gap: 0.45rem;
   flex-shrink: 0;
+}
+
+.story-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 0.65rem;
+  border: 1px solid #fed7aa;
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: 0.82rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.story-close-btn:hover {
+  background: #ffedd5;
+  color: #9a3412;
+  border-color: #fdba74;
+  transform: translateY(-1px);
+}
+
+.story-close-btn:active {
+  transform: scale(0.96);
+}
+
+.story-close-btn-mobile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 1rem;
+  border-radius: 0.65rem;
+  border: 1px solid #fed7aa;
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: 0.82rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.story-close-btn-mobile:active {
+  transform: scale(0.96);
 }
 
 .selected-label {
